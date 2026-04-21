@@ -1,0 +1,9 @@
+{
+  "todos": [
+    {
+      "title": "jogging",
+      "id": "pCiWeh5rvUY"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
