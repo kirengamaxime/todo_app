@@ -1,82 +1,53 @@
 import { useState } from "react";
 import axios from "axios";
+import { useNavigate, Link } from "react-router-dom";
+import "./Login.css";
 
 function Signup() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: ""
-  });
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-  const [loading, setLoading] = useState(false);
-
-  // Handle input change
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  // Handle form submit
-  const handleSubmit = async (e) => {
+  const handleSignup = async (e) => {
     e.preventDefault();
-    setLoading(true);
 
     try {
-      await axios.post(
-        "http://localhost:5000/api/auth/register",
-        formData
-      );
+      await axios.post("http://localhost:3000/api/auth/register", {
+        email,
+        password
+      });
 
-      alert("Registration successful!");
-
-      // ✅ Redirect to login
-      window.location.href = "/login";
-
+      alert("Account created!");
+      navigate("/login");
     } catch (err) {
-      console.error(err);
-      alert("Registration failed");
-    } finally {
-      setLoading(false);
+      alert("Error creating account");
     }
   };
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h2>Sign Up</h2>
-
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          onChange={handleChange}
-          required
-        />
-        <br /><br />
+    <div className="auth-container">
+      <form className="auth-card" onSubmit={handleSignup}>
+        <h2>Register</h2>
 
         <input
           type="email"
-          name="email"
           placeholder="Email"
-          onChange={handleChange}
-          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
         />
-        <br /><br />
 
         <input
           type="password"
-          name="password"
           placeholder="Password"
-          onChange={handleChange}
-          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
         />
-        <br /><br />
 
-        <button type="submit" disabled={loading}>
-          {loading ? "Registering..." : "Register"}
-        </button>
+        <button type="submit">Sign Up</button>
+
+        <div className="auth-link">
+          Already have an account? <Link to="/login">Login</Link>
+        </div>
       </form>
     </div>
   );

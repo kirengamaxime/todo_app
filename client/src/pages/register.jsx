@@ -1,17 +1,21 @@
 import { useState } from "react";
 import axios from "axios";
+import { useNavigate, Link } from "react-router-dom";
+import "./Login.css"; // reuse same styles
 
 function Signup() {
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
-    name: "",
     email: "",
-    password: ""
+    password: "",
+    role: "user", // default role
   });
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -19,31 +23,21 @@ function Signup() {
     e.preventDefault();
 
     try {
-      await axios.post(
-        "http://localhost:5000/api/auth/register",
-        formData
-      );
+      await axios.post("http://localhost:3000/api/auth/register", formData);
 
       alert("Registration successful!");
-      window.location.href = "/login";
+      navigate("/login");
+
     } catch (err) {
       console.error(err);
-      alert("Registration failed");
+      alert(err.response?.data?.error || "Registration failed");
     }
   };
 
   return (
-    <div>
-      <h2>Sign Up</h2>
-
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          onChange={handleChange}
-          required
-        />
+    <div className="auth-container">
+      <form className="auth-card" onSubmit={handleSubmit}>
+        <h2>Sign Up</h2>
 
         <input
           type="email"
@@ -61,7 +55,17 @@ function Signup() {
           required
         />
 
+        {/* ✅ ROLE SELECT */}
+        <select name="role" onChange={handleChange} value={formData.role}>
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+
         <button type="submit">Register</button>
+
+        <div className="auth-link">
+          Already have an account? <Link to="/login">Login</Link>
+        </div>
       </form>
     </div>
   );

@@ -1,70 +1,90 @@
 import { useState } from "react";
 import axios from "axios";
+import { useNavigate, Link } from "react-router-dom";
+import "./Login.css";
 
 function Login() {
-  const [formData, setFormData] = useState({
-    email: "",
-    password: ""
-  });
-
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
+  const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
 
-    setLoading(true);
+    if (!email || !password) {
+      alert("Please fill all fields");
+      return;
+    }
 
     try {
-      const res = await axios.post(
-        "http://localhost:3000/api/auth/login",
-        formData
-      );
+      setLoading(true);
+
+      const res = await axios.post("http://localhost:3000/api/auth/login", {
+        email,
+        password,
+      });
+
+      const token = res.data.token;
 
       // ✅ Save token
-      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("token", token);
 
-      // ✅ Redirect
-      window.location.href = "/todos";
+      // ✅ Decode JWT safely
+      const payload = JSON.parse(atob(token.split(".")[1]));
+
+      // ✅ Save role
+      localStorage.setItem("role", payload.role);
+
+      console.log("Logged in as:", payload.role);
+
+      // ✅ Redirect based on role
+      if (payload.role === "admin") {
+        navigate("/dashboard");
+      } else {
+        navigate("/todos");
+      }
 
     } catch (err) {
-      console.error("Login failed:", err.response?.data || err.message);
-      alert("Invalid email or password");
+      console.error("LOGIN ERROR:", err.response || err.message);
+
+      alert(
+        err.response?.data?.error || "Invalid email or password"
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div>
-      <h2>Login</h2>
+    <div className="auth-container">
+      <form className="auth-card" onSubmit={handleLogin}>
+        <h2>Login</h2>
 
-      <form onSubmit={handleSubmit}>
         <input
           type="email"
-          name="email"
           placeholder="Email"
-          onChange={handleChange}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           required
         />
 
         <input
           type="password"
-          name="password"
           placeholder="Password"
-          onChange={handleChange}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
           required
         />
 
         <button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Login"}
         </button>
+
+        <div className="auth-link">
+          Don't have an account? <Link to="/signup">Register</Link>
+        </div>
       </form>
     </div>
   );

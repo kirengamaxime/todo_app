@@ -1,0 +1,86 @@
+.todos-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.todos-card {
+  background: white;
+  width: 500px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.todos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logout-btn {
+  background: #ff4d4f;
+  border: none;
+  padding: 6px 12px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.todo-form {
+  display: flex;
+  margin-top: 20px;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.todo-form button {
+  margin-left: 10px;
+  padding: 10px;
+  border: none;
+  background: #667eea;
+  color: white;
+  border-radius: 6px;
+}
+
+.todo-list {
+  margin-top: 20px;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.todo-actions button {
+  margin-left: 5px;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: #ffc107;
+}
+
+.delete-btn {
+  background: #ff4d4f;
+  color: white;
+}
+
+.clear-btn {
+  margin-top: 10px;
+  background: black;
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+}
